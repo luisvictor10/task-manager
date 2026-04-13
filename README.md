@@ -1,36 +1,55 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Task Manager
 
-## Getting Started
+A professional task manager built with Next.js 16, React 19, and Tailwind CSS v4.
 
-First, run the development server:
+## Setup
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## Features
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Add tasks with a controlled form (blank submissions rejected)
+- Toggle tasks between active and done
+- Delete individual tasks
+- Filter view — All / Active / Done
+- Live stats bar showing total, active, and completed counts
+- Clear all completed tasks in one click
+- Tasks persist across browser refreshes via localStorage
 
-## Learn More
+## Design Decisions
 
-To learn more about Next.js, take a look at the following resources:
+**Theme:** Professional — table-style task rows, status chips (Active/Done badges), compact density, amber accent color on a gray-50 background.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+**Layout:** Top filter buttons via a dedicated `FilterBar` component, with the add form above and stats bar between the form and filters.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+**Color palette:** Gray-50 background, white panels, amber-500 primary accent. Active tasks use a gray chip; completed tasks use an amber chip for a visual reward cue.
 
-## Deploy on Vercel
+**Component split:** Six components total — `TaskBoard` (state), `AddTaskForm`, `FilterBar`, `TaskStats`, `TaskList`, `TaskCard`. Each has a single responsibility. `FilterBar` is a separate component from `TaskBoard` so filter rendering logic does not clutter the state management code.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Project Structure
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```
+src/
+  app/
+    page.js         Server Component — renders TaskBoard
+    layout.js       Root layout with Geist font
+    globals.css     Tailwind import + CSS variables
+  components/
+    TaskBoard.js    Client Component — owns all state
+    AddTaskForm.js  Controlled form for new tasks
+    FilterBar.js    All / Active / Done filter buttons
+    TaskStats.js    Live counts + Clear Completed button
+    TaskList.js     Maps filtered tasks to TaskCard rows
+    TaskCard.js     Single task row with status chip
+```
+
+## AI Usage Log
+
+- **Scaffolding:** Asked Claude Code to generate all six component files following the assignment's required file structure and feature list. Reviewed each file line by line and adjusted comment wording to be in my own voice.
+- **Design:** Asked for Tailwind class suggestions for a professional amber-accented theme. Selected the color palette and layout direction myself; AI suggested specific utility class combinations (e.g. `divide-y`, `shrink-0`, `transition-colors`).
+- **Comment accuracy:** Wrote draft comments explaining `typeof window`, immutable updates, and the lazy initializer, then asked Claude to verify technical accuracy. Corrected one comment that called `filter()` a mutation (it is not).
